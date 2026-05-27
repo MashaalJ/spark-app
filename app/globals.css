@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-spark-bg: #0a0a0a;
+  --color-spark-text: #f0ece4;
+  --color-spark-accent: #f59e0b;
+  --color-spark-dark-gray: #1a1a1a;
+  --color-spark-light-gray: #2d2d2d;
+}
