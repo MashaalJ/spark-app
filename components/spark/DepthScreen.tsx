@@ -124,9 +124,9 @@ export function DepthScreen({ spark, onBack }: DepthScreenProps) {
             )}
           </div>
 
-          <h1 className="font-serif text-4xl md:text-5xl leading-tight mb-8 text-spark-text">
+          <p className="text-xl md:text-2xl leading-relaxed mb-8 text-spark-text text-pretty">
             {spark.hook}
-          </h1>
+          </p>
 
           {loading && <DepthSkeleton />}
 

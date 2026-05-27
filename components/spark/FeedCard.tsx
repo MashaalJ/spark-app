@@ -36,9 +36,18 @@ export function FeedCard({ spark, onDepth, onNext }: FeedCardProps) {
             )}
           </div>
 
-          <h1 className="font-serif text-2xl sm:text-3xl md:text-5xl leading-tight mb-6 md:mb-8 text-spark-text text-balance">
+          <p className="text-lg sm:text-xl md:text-2xl leading-relaxed mb-6 text-spark-text text-pretty">
             {spark.hook}
-          </h1>
+          </p>
+
+          {spark.card_insight && (
+            <p className="text-spark-text/70 text-sm sm:text-base leading-relaxed mb-6 border-l-2 border-spark-accent/40 pl-4">
+              <span className="font-code text-[10px] uppercase tracking-wider text-spark-accent block mb-1">
+                Why it matters
+              </span>
+              {spark.card_insight}
+            </p>
+          )}
 
           {spark.source_url && (
             <a

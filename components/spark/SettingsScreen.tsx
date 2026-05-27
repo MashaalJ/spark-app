@@ -2,20 +2,25 @@
 
 import { ChevronLeft } from 'lucide-react';
 import { useState } from 'react';
+import { FeedMode } from '@/types';
 
 interface SettingsScreenProps {
   notificationTime: string;
+  feedMode: FeedMode;
   onBack: () => void;
   onEditInterests: () => void;
   onNotificationTimeChange: (time: string) => void;
+  onFeedModeChange: (mode: FeedMode) => void;
   onRefreshBriefing?: () => void;
 }
 
 export function SettingsScreen({
   notificationTime,
+  feedMode,
   onBack,
   onEditInterests,
   onNotificationTimeChange,
+  onFeedModeChange,
   onRefreshBriefing,
 }: SettingsScreenProps) {
   const [time, setTime] = useState(notificationTime);
@@ -41,6 +46,34 @@ export function SettingsScreen({
         <h1 className="font-serif text-4xl mb-12 text-spark-text">Settings</h1>
 
         <div className="space-y-8">
+          <div className="animate-slide-up">
+            <h2 className="font-code text-xs tracking-wider uppercase text-spark-accent mb-4">
+              Learning Mode
+            </h2>
+            <div className="rounded-lg bg-spark-light-gray p-1 flex flex-col sm:flex-row gap-1">
+              {[
+                { id: 'timeless', label: 'Mostly timeless' },
+                { id: 'balanced', label: 'Balanced' },
+                { id: 'current', label: 'Mostly current' },
+              ].map((mode) => (
+                <button
+                  key={mode.id}
+                  onClick={() => onFeedModeChange(mode.id as FeedMode)}
+                  className={`flex-1 px-3 py-2 rounded-md text-sm transition-all ${
+                    feedMode === mode.id
+                      ? 'bg-spark-bg text-spark-accent shadow-sm'
+                      : 'text-spark-text/80 hover:text-spark-text'
+                  }`}
+                >
+                  {mode.label}
+                </button>
+              ))}
+            </div>
+            <p className="text-spark-text/60 text-sm mt-2">
+              Choose what you learn most: timeless concepts, a balance, or current developments.
+            </p>
+          </div>
+
           {/* Interests Section */}
           <div className="animate-slide-up">
             <h2 className="font-code text-xs tracking-wider uppercase text-spark-accent mb-4">
@@ -104,10 +137,13 @@ export function SettingsScreen({
             </h2>
             <div className="space-y-3 text-spark-text/70">
               <p>
-                <span className="font-semibold text-spark-text">Spark</span> scans live tech &amp; startup news tailored to your interests.
+                <span className="font-semibold text-spark-text">Spark</span> is your personal learning feed.
               </p>
               <p>
-                The app is free to run locally. Google Gemini API usage may incur charges on your API key after free-tier limits — cached once per day to keep costs low.
+                It turns your interests into clear, relayable facts you can remember and explain to others.
+              </p>
+              <p>
+                Use Learning Mode to shift between timeless knowledge and current developments.
               </p>
               <p className="text-xs pt-4">
                 Version 1.0 • Made with curiosity

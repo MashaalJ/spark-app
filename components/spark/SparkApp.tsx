@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import { AppScreen, Spark } from '@/types';
+import { AppScreen, FeedMode, Spark } from '@/types';
 import {
   getSelectedInterests,
   setSelectedInterests,
@@ -9,6 +9,8 @@ import {
   setNotificationTime,
   getUserName,
   setUserName,
+  getFeedMode,
+  setFeedMode,
 } from '@/lib/interests';
 import { clearDailyFeedCache } from '@/lib/feed-cache';
 import { INTERESTS } from '@/lib/data';
@@ -25,6 +27,7 @@ export function SparkApp() {
   const [notificationTime, setNotificationTimeLocal] = useState('09:00');
   const [feedRefreshToken, setFeedRefreshToken] = useState(0);
   const [userName, setUserNameLocal] = useState('');
+  const [feedMode, setFeedModeLocal] = useState<FeedMode>('timeless');
 
   useEffect(() => {
     console.log(
@@ -35,6 +38,7 @@ export function SparkApp() {
     const saved = getSelectedInterests();
     const savedTime = getNotificationTime();
     const savedName = getUserName();
+    const savedMode = getFeedMode();
 
     if (saved.length > 0) {
       setSelectedInterestsLocal(saved);
@@ -44,6 +48,7 @@ export function SparkApp() {
     }
     setNotificationTimeLocal(savedTime);
     setUserNameLocal(savedName);
+    setFeedModeLocal(savedMode);
   }, []);
 
   const interestLabels = useMemo(
@@ -102,6 +107,13 @@ export function SparkApp() {
     setCurrentScreen('feed');
   };
 
+  const handleFeedModeChange = (mode: FeedMode) => {
+    setFeedModeLocal(mode);
+    setFeedMode(mode);
+    clearDailyFeedCache();
+    setFeedRefreshToken((t) => t + 1);
+  };
+
   return (
     <>
       {currentScreen === 'interests' && (
@@ -115,9 +127,10 @@ export function SparkApp() {
 
       {currentScreen === 'feed' && selectedInterests.length > 0 && (
         <FeedScreen
-          key={`${selectedInterests.join(',')}-${feedRefreshToken}`}
+          key={`${selectedInterests.join(',')}-${feedRefreshToken}-${feedMode}`}
           interestLabels={interestLabels}
           userName={userName}
+          feedMode={feedMode}
           refreshToken={feedRefreshToken}
           onDepth={handleGoToDepth}
           onSettings={handleOpenSettings}
@@ -131,9 +144,11 @@ export function SparkApp() {
       {currentScreen === 'settings' && (
         <SettingsScreen
           notificationTime={notificationTime}
+          feedMode={feedMode}
           onBack={handleBackFromSettings}
           onEditInterests={handleEditInterests}
           onNotificationTimeChange={handleNotificationTimeChange}
+          onFeedModeChange={handleFeedModeChange}
           onRefreshBriefing={handleRefreshBriefing}
         />
       )}

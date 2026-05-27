@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Settings } from 'lucide-react';
-import { Spark } from '@/types';
+import { FeedMode, Spark } from '@/types';
 import {
   getDailyFeedCache,
   setDailyFeedCache,
@@ -13,6 +13,7 @@ import { FeedCard } from './FeedCard';
 interface FeedScreenProps {
   interestLabels: string[];
   userName?: string;
+  feedMode: FeedMode;
   refreshToken?: number;
   onDepth: (spark: Spark) => void;
   onSettings: () => void;
@@ -40,11 +41,14 @@ function FeedSkeleton() {
   );
 }
 
-async function fetchSparksFromApi(interestLabels: string[]): Promise<Spark[]> {
+async function fetchSparksFromApi(
+  interestLabels: string[],
+  mode: FeedMode
+): Promise<Spark[]> {
   const res = await fetch('/api/sparks', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ interests: interestLabels }),
+    body: JSON.stringify({ interests: interestLabels, mode }),
   });
 
   const data = await res.json();
@@ -57,6 +61,7 @@ async function fetchSparksFromApi(interestLabels: string[]): Promise<Spark[]> {
 export function FeedScreen({
   interestLabels,
   userName,
+  feedMode,
   refreshToken = 0,
   onDepth,
   onSettings,
@@ -79,7 +84,7 @@ export function FeedScreen({
       }
 
       setFromCache(false);
-      const batch = await fetchSparksFromApi(interestLabels);
+      const batch = await fetchSparksFromApi(interestLabels, feedMode);
       if (!batch.length) {
         throw new Error('No sparks returned from API');
       }
@@ -88,7 +93,7 @@ export function FeedScreen({
       }
       return batch;
     },
-    [interestLabels]
+    [interestLabels, feedMode]
   );
 
   const loadSparks = useCallback(
@@ -167,8 +172,8 @@ export function FeedScreen({
           {!loading && !showRetry && (
             <p className="font-code text-[10px] tracking-wider uppercase text-spark-text/50 mt-0.5">
               {fromCache
-                ? "Today's briefing (cached)"
-                : 'Live interest-based scan'}
+                ? "Today's facts (cached)"
+                : 'Facts to learn & remember'}
             </p>
           )}
         </div>

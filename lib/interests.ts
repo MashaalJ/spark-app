@@ -1,6 +1,7 @@
 const INTERESTS_KEY = 'spark_interests';
 const NOTIFICATION_TIME_KEY = 'spark_notification_time';
 const USER_NAME_KEY = 'spark_user_name';
+const FEED_MODE_KEY = 'spark_feed_mode';
 
 export function getSelectedInterests(): string[] {
   if (typeof window === 'undefined') return [];
@@ -41,6 +42,7 @@ export function clearAllData(): void {
   localStorage.removeItem(INTERESTS_KEY);
   localStorage.removeItem(NOTIFICATION_TIME_KEY);
   localStorage.removeItem(USER_NAME_KEY);
+  localStorage.removeItem(FEED_MODE_KEY);
 }
 
 export function getUserName(): string {
@@ -51,4 +53,18 @@ export function getUserName(): string {
 export function setUserName(name: string): void {
   if (typeof window === 'undefined') return;
   localStorage.setItem(USER_NAME_KEY, name.trim());
+}
+
+export function getFeedMode(): 'timeless' | 'balanced' | 'current' {
+  if (typeof window === 'undefined') return 'timeless';
+  const value = localStorage.getItem(FEED_MODE_KEY);
+  if (value === 'timeless' || value === 'balanced' || value === 'current') {
+    return value;
+  }
+  return 'timeless';
+}
+
+export function setFeedMode(mode: 'timeless' | 'balanced' | 'current'): void {
+  if (typeof window === 'undefined') return;
+  localStorage.setItem(FEED_MODE_KEY, mode);
 }

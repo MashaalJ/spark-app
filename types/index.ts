@@ -12,7 +12,10 @@ export interface Spark {
   depth_prompt: string;
   source_url?: string;
   happened?: string;
+  card_insight?: string;
 }
+
+export type FeedMode = 'timeless' | 'balanced' | 'current';
 
 export interface Interest {
   id: string;

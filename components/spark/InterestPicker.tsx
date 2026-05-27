@@ -41,7 +41,7 @@ export function InterestPicker({
         <div className="text-center mb-12 animate-fade-in">
           <h1 className="font-serif text-5xl md:text-6xl mb-4">Spark</h1>
           <p className="text-spark-text/70 text-lg font-light">
-            Your daily interest-based briefing across any topic you care about
+            Learn facts you can remember and share — tailored to what interests you
           </p>
         </div>
 

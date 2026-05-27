@@ -2,18 +2,23 @@ import { generateSparks } from '@/lib/gemini';
 import { HOOKS } from '@/lib/data';
 
 function fallbackSparks() {
-  return HOOKS.slice(0, 15).map((item) => ({
-    hook: item.hook,
-    topic: item.topic,
-    depth_prompt: `Explain ${item.topic} for a curious person and why ${item.hook.toLowerCase()}`,
-    source_url: item.rabbitHoleUrl || '',
-    happened: 'timeless',
-  }));
+  return HOOKS.slice(0, 15).map((item) => {
+    const sentences = item.body.match(/[^.!?]+[.!?]+/g) || [item.body];
+    const fact = sentences.slice(0, 2).join(' ').trim();
+    return {
+      hook: fact || item.body,
+      topic: item.topic,
+      depth_prompt: `Go deeper on ${item.topic} and connect it to everyday thinking.`,
+      card_insight: item.hook,
+      source_url: item.rabbitHoleUrl || '',
+      happened: 'timeless',
+    };
+  });
 }
 
 export async function POST(request: Request) {
   try {
-    const { interests } = await request.json();
+    const { interests, mode } = await request.json();
 
     console.log('API key present:', !!process.env.GROQ_API_KEY);
     console.log('Request received for interests:', interests);
@@ -25,7 +30,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const sparks = await generateSparks(interests);
+    const sparks = await generateSparks(interests, mode);
     if (!Array.isArray(sparks) || sparks.length === 0) {
       console.warn('/api/sparks: empty model output, serving fallback sparks');
       return Response.json({ sparks: fallbackSparks() });
