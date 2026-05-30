@@ -53,7 +53,7 @@ async function fetchSparksFromApi(
 
   const data = await res.json();
   if (!res.ok) {
-    throw new Error(data.error || 'Failed to load briefing');
+    throw new Error(data.error || 'Failed to load deck');
   }
   return data.sparks as Spark[];
 }
@@ -166,14 +166,14 @@ export function FeedScreen({
           <h1 className="font-serif text-2xl text-spark-text">Spark</h1>
           {userName ? (
             <p className="text-spark-text/70 text-sm mt-0.5">
-              Hello {userName}, keep your curiosity sharp today.
+              Hello {userName}, your learning deck awaits.
             </p>
           ) : null}
           {!loading && !showRetry && (
             <p className="font-code text-[10px] tracking-wider uppercase text-spark-text/50 mt-0.5">
               {fromCache
-                ? "Today's facts (cached)"
-                : 'Facts to learn & remember'}
+                ? "Today's deck (cached)"
+                : 'Ideas to learn & remember'}
             </p>
           )}
         </div>

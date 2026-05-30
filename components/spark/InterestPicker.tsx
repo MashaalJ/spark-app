@@ -41,7 +41,7 @@ export function InterestPicker({
         <div className="text-center mb-12 animate-fade-in">
           <h1 className="font-serif text-5xl md:text-6xl mb-4">Spark</h1>
           <p className="text-spark-text/70 text-lg font-light">
-            Learn facts you can remember and share — tailored to what interests you
+            Your personal intellectual learning deck — ideas you can remember and share
           </p>
         </div>
 
@@ -62,7 +62,7 @@ export function InterestPicker({
         {/* Interests Grid */}
         <div className="mb-12">
           <h2 className="font-code text-xs tracking-wider uppercase text-spark-accent mb-8">
-            What interests you?
+            What do you want to learn about?
           </h2>
 
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-h-[45vh] overflow-auto pr-1">
@@ -84,7 +84,7 @@ export function InterestPicker({
 
         {/* Helper Text */}
         <p className="text-center text-spark-text/50 text-sm mb-8 font-code">
-          Select at least 2 topics to begin
+          Pick at least 2 topics to build your deck
         </p>
 
         {/* CTA Button */}

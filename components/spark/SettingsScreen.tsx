@@ -70,7 +70,7 @@ export function SettingsScreen({
               ))}
             </div>
             <p className="text-spark-text/60 text-sm mt-2">
-              Choose what you learn most: timeless concepts, a balance, or current developments.
+              Timeless concepts, a mix, or more current ideas — always as learnable insights, not news.
             </p>
           </div>
 
@@ -92,17 +92,17 @@ export function SettingsScreen({
           {onRefreshBriefing && (
             <div className="animate-slide-up" style={{ animationDelay: '0.05s' }}>
               <h2 className="font-code text-xs tracking-wider uppercase text-spark-accent mb-4">
-                Briefing
+                Deck
               </h2>
               <button
                 onClick={onRefreshBriefing}
                 className="w-full p-6 rounded-lg bg-spark-light-gray hover:bg-spark-light-gray/80 text-spark-text transition-colors text-left flex items-center justify-between group"
               >
-                <span className="font-medium">Refresh today&apos;s scan</span>
+                <span className="font-medium">Refresh today&apos;s deck</span>
                 <span className="text-spark-accent group-hover:translate-x-1 transition-transform">↻</span>
               </button>
               <p className="text-spark-text/50 text-sm font-code mt-2">
-                Fetches a new web search briefing (uses API quota)
+                Clears today&apos;s cache and generates a fresh set of cards
               </p>
             </div>
           )}
@@ -137,13 +137,13 @@ export function SettingsScreen({
             </h2>
             <div className="space-y-3 text-spark-text/70">
               <p>
-                <span className="font-semibold text-spark-text">Spark</span> is your personal learning feed.
+                <span className="font-semibold text-spark-text">Spark</span> is your intellectual learning deck.
               </p>
               <p>
-                It turns your interests into clear, relayable facts you can remember and explain to others.
+                It turns your interests into clear, relayable ideas — the kind of knowledge that makes you interesting in conversation.
               </p>
               <p>
-                Use Learning Mode to shift between timeless knowledge and current developments.
+                Use Learning Mode to shift between timeless concepts and ideas with more current context.
               </p>
               <p className="text-xs pt-4">
                 Version 1.0 • Made with curiosity
